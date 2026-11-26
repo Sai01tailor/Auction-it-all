@@ -94,8 +94,10 @@ export default function ContactUS() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title="Contact Customer Support & Help Desk"
-        description="Get in touch with BidKar.in customer service via email, phone, or live support chat for assistance with auctions, deposits, and verification."
+        title="Contact BidKar.in Support & Grievance Desk | India Online Auctions"
+        description="Contact BidKar.in customer support via email ticket, helpline, or IT Act grievance officer for help with live auctions, escrow deposits, and KYC in India."
+        keywords="BidKar support, online auction helpdesk India, escrow support, grievance officer"
+        canonicalPath="/contact"
       />
       <Header />
 

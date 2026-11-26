@@ -104,6 +104,7 @@ export default function UserSettingsPage() {
       <SEO
         title="Account Settings & Security"
         description="Update profile information, change passwords, and manage security credentials on BidKar.in."
+        noindex
       />
       <AuthController />
       <Header />

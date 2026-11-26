@@ -54,6 +54,7 @@ export default function WalletPage() {
       <SEO
         title="My Digital Wallet & Bidding Power"
         description="Manage your wallet balance, calculate bidding power, top up funds securely with Razorpay, and check escrow reserves on BidKar.in."
+        noindex
       />
       <AuthController />
       <Header />

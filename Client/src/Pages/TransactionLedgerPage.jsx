@@ -192,6 +192,7 @@ export default function TransactionLedgerPage() {
       <SEO
         title="Transaction Ledger & Escrow Statements"
         description="View transaction history, download PDF payment receipts, and audit locked escrow deposits on BidKar.in."
+        noindex
       />
       <AuthController />
       <Header />

@@ -2,17 +2,30 @@ User-agent: *
 Allow: /
 Allow: /auctions
 Allow: /auction/*
+Allow: /seller/*
 Allow: /how-it-works
 Allow: /sitemap
+Allow: /contact
 Allow: /contact/*
 Allow: /legal/*
 
-# Block private user dashboards and secure endpoints from indexing
+# Block private user dashboards, admin tools, and auth endpoints from indexing
 Disallow: /dashboard
 Disallow: /wallet
 Disallow: /ledger
+Disallow: /kyc
+Disallow: /settings
+Disallow: /admin
 Disallow: /seller/studio
+Disallow: /seller/create
+Disallow: /seller/create-desktop-only
 Disallow: /handoff/*
+Disallow: /invoice/*
 Disallow: /disputes
+Disallow: /login
+Disallow: /sign-up
+Disallow: /forgot-password
+Disallow: /Verify-email
+Disallow: /auth/*
 
 Sitemap: https://bidkar.in/sitemap.xml

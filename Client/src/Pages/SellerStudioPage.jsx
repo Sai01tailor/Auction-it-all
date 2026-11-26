@@ -387,6 +387,7 @@ export default function SellerStudioPage() {
         <SEO
           title="Seller Verification Required | BidKar.in"
           description="Complete identity verification to access the Seller Studio and start listing auctions on BidKar.in."
+          noindex
         />
         <AuthController />
         <Header />
@@ -496,6 +497,7 @@ export default function SellerStudioPage() {
       <SEO
         title="Seller Studio & Auction Management"
         description="Manage your auction listings, track live bids, complete verified escrow handoffs, and monitor settlement revenue on BidKar.in."
+        noindex
       />
       <AuthController />
       <Header />

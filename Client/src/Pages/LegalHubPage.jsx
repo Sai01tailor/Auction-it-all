@@ -90,8 +90,10 @@ export default function LegalHubPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title="Legal & Compliance Hub | BidKar.in"
-        description="Review BidKar.in terms of escrow, zero-storage privacy policies, IT Act grievance redressal, and Section 194-O tax compliance."
+        title="Legal, Escrow & Tax Compliance Hub | BidKar.in"
+        description="Review BidKar.in terms of escrow, zero-storage Aadhaar/PAN KYC privacy policy, IT Act grievance redressal, and Section 194-O TDS & GST compliance in India."
+        keywords="BidKar legal, Indian online auction terms, Section 194-O TDS auction, escrow terms India"
+        canonicalPath={`/legal/${section}`}
       />
       <Header />
 

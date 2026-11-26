@@ -155,8 +155,10 @@ export default function HowItWorksPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title="How Online Auctions Work — Bidding Engines & Escrow Guide"
-        description="Learn how English, Dutch, and Blind auctions work on BidKar.in. Understand 10x bidding power, deposit security, and escrow settlement."
+        title="How Online Auctions & Bidding Work in India | BidKar.in"
+        description="Learn how English, Dutch, and Blind online bidding engines work on BidKar.in. Understand 10x bidding power, Aadhaar/PAN KYC, and 10% escrow protection."
+        keywords="how online auctions work India, online bidding guide, English auction, Dutch auction, blind bidding, 10% escrow deposit, BidKar.in"
+        canonicalPath="/how-it-works"
       />
       <Header />
 

@@ -283,6 +283,7 @@ export default function BidderDashboardPage() {
       <SEO
         title="Bidder Dashboard & Live Activities"
         description="Track active bids, manage watchlist items, monitor won escrows, and view seller activity on BidKar.in."
+        noindex
       />
       <AuthController />
       <Header />

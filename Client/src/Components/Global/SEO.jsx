@@ -1,14 +1,29 @@
 import { useEffect } from 'react';
 
+const SITE_URL = 'https://bidkar.in';
+const DEFAULT_IMAGE = `${SITE_URL}/hero/gavel.jpg`;
+
 /**
- * SEO Component — Dynamically updates <title> and <meta> tags as users navigate between routes.
- * Serves as a lightweight, zero-dependency alternative to React Helmet.
+ * SEO Component — Dynamically updates <title>, canonical link, meta tags,
+ * OpenGraph, Twitter cards, and optional JSON-LD structured data per route.
  */
-export default function SEO({ title, description, keywords, ogImage, ogUrl }) {
+export default function SEO({
+  title,
+  description,
+  keywords,
+  ogImage,
+  ogUrl,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  structuredData = null,
+}) {
   useEffect(() => {
-    // 1. Dynamic Page Title (Domain name omitted per SEO best practices)
-    const baseTitle = 'Premier Online Live & Reserve Auctions Platform';
-    const finalTitle = title ? `${title} — Online Auctions` : baseTitle;
+    // 1. Dynamic Page Title
+    const baseTitle = 'BidKar.in | Online Auction Site in India & Live Bidding Platform';
+    const finalTitle = title
+      ? (/bidkar/i.test(title) ? title : `${title} | BidKar.in`)
+      : baseTitle;
     document.title = finalTitle;
 
     // Helper to create or update head meta tags
@@ -28,27 +43,73 @@ export default function SEO({ title, description, keywords, ogImage, ogUrl }) {
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Meta Description & Keywords
-    const defaultDesc = 'Discover and bid on exclusive verified items on BidKar.in. Real-time transparent bidding, escrow protection, and instant notifications.';
-    setMetaTag('description', description || defaultDesc);
+    // Helper to create or update <link> tags
+    const setLinkTag = (rel, href) => {
+      if (!href) return;
+      let link = document.querySelector(`link[rel="${rel}"]`);
+      if (!link) {
+        link = document.createElement('link');
+        link.setAttribute('rel', rel);
+        document.head.appendChild(link);
+      }
+      link.setAttribute('href', href);
+    };
+
+    const resolvedPath = canonicalPath ?? window.location.pathname;
+    const canonicalUrl = `${SITE_URL}${resolvedPath === '/' ? '/' : resolvedPath}`;
+    const resolvedImage = ogImage || DEFAULT_IMAGE;
+    const defaultDesc =
+      'BidKar.in is a trusted online auction site in India for live bidding on verified electronics, watches, cars, art & real estate with 10% escrow security.';
+    const finalDesc = description || defaultDesc;
+
+    // 2. Canonical & Robots
+    setLinkTag('canonical', canonicalUrl);
+    setMetaTag(
+      'robots',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+
+    // 3. Standard Meta Description & Keywords
+    setMetaTag('description', finalDesc);
     if (keywords) {
       setMetaTag('keywords', keywords);
     }
 
-    // 3. OpenGraph Meta Tags (Facebook / WhatsApp / LinkedIn previews)
+    // 4. OpenGraph Meta Tags (Facebook / WhatsApp / LinkedIn previews)
     setMetaTag('og:title', finalTitle, true);
-    setMetaTag('og:description', description || defaultDesc, true);
-    if (ogImage) setMetaTag('og:image', ogImage, true);
-    setMetaTag('og:url', ogUrl || window.location.href, true);
-    setMetaTag('og:type', 'website', true);
+    setMetaTag('og:description', finalDesc, true);
+    setMetaTag('og:image', resolvedImage, true);
+    setMetaTag('og:url', ogUrl || canonicalUrl, true);
+    setMetaTag('og:type', ogType, true);
+    setMetaTag('og:site_name', 'BidKar.in', true);
+    setMetaTag('og:locale', 'en_IN', true);
 
-    // 4. Twitter Card Meta Tags
+    // 5. Twitter Card Meta Tags
     setMetaTag('twitter:card', 'summary_large_image');
     setMetaTag('twitter:title', finalTitle);
-    setMetaTag('twitter:description', description || defaultDesc);
-    if (ogImage) setMetaTag('twitter:image', ogImage);
+    setMetaTag('twitter:description', finalDesc);
+    setMetaTag('twitter:image', resolvedImage);
+    setMetaTag('twitter:url', ogUrl || canonicalUrl);
 
-  }, [title, description, keywords, ogImage, ogUrl]);
+    // 6. Route-level JSON-LD Structured Data (if provided)
+    const existingRouteLd = document.querySelector('script[data-seo-route-ld="true"]');
+    if (existingRouteLd) existingRouteLd.remove();
+
+    if (structuredData) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute('data-seo-route-ld', 'true');
+      script.textContent = JSON.stringify(structuredData);
+      document.head.appendChild(script);
+    }
+
+    return () => {
+      const ld = document.querySelector('script[data-seo-route-ld="true"]');
+      if (ld) ld.remove();
+    };
+  }, [title, description, keywords, ogImage, ogUrl, canonicalPath, noindex, ogType, structuredData]);
 
   return null;
 }

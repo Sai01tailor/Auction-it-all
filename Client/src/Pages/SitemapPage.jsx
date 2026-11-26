@@ -42,8 +42,10 @@ export default function SitemapPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title="HTML & XML Sitemap Index"
-        description="Explore active auction categories, platform routes, and XML sitemap for search engine crawlers on BidKar.in."
+        title="Auction Categories & Sitemap Directory | BidKar.in"
+        description="Explore all online auction categories, live bidding routes, and XML sitemap on BidKar.in — India's trusted online auction site."
+        keywords="BidKar sitemap, auction categories India, online bidding directory, live auction routes"
+        canonicalPath="/sitemap"
       />
       <Header />
       

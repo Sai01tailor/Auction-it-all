@@ -18,7 +18,8 @@ exports.getSitemapXml = async (req, res) => {
       { url: '/sitemap', changefreq: 'weekly', priority: 0.6 },
       { url: '/legal/terms', changefreq: 'monthly', priority: 0.5 },
       { url: '/legal/privacy', changefreq: 'monthly', priority: 0.5 },
-      { url: '/legal/refund', changefreq: 'monthly', priority: 0.5 },
+      { url: '/legal/tax-info', changefreq: 'monthly', priority: 0.5 },
+      { url: '/legal/it-act', changefreq: 'monthly', priority: 0.5 },
     ];
 
     // 2. Dynamic Active & Recent Auction Listings

@@ -252,16 +252,18 @@ export default function ListingGridPage() {
     filters.priceRange[1] < 10_00_000;
 
   const pageTitle = filters.search
-    ? `Search "${filters.search}" — Live Auctions`
+    ? `Search "${filters.search}" — Live Auctions in India | BidKar.in`
     : filters.category !== 'all'
-      ? `${filters.category.charAt(0).toUpperCase() + filters.category.slice(1)} Auctions`
-      : 'Browse All Live Auctions & Drops';
+      ? `${filters.category.charAt(0).toUpperCase() + filters.category.slice(1)} Online Auctions in India | BidKar.in`
+      : 'Live Online Auctions & Bidding in India | BidKar.in';
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)', paddingBottom: '3.5rem' }}>
       <SEO
         title={pageTitle}
-        description={`Explore live auctions on BidKar.in. Filter by category, price, and bidding engine (English, Dutch, Blind bidding).`}
+        description="Browse live online auctions in India on BidKar.in. Filter verified electronics, vehicles, jewellery, art & real estate across English, Dutch & Blind bidding."
+        keywords="live auctions India, online bidding India, auction listings India, English auction, Dutch auction, blind bid, BidKar.in"
+        canonicalPath="/auctions"
       />
       <Header />
 

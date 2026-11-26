@@ -263,6 +263,7 @@ export default function CreateListingPage() {
       <SEO
         title="Create New Auction Listing — Seller Studio"
         description="List verified items for auction on BidKar.in. Choose English, Dutch, or Blind bidding engines, upload high-res images, and set reserve prices."
+        noindex
       />
       <AuthController />
       <Header />

@@ -314,6 +314,7 @@ export default function KYCPage() {
       <SEO
         title="Bidder Identity Verification & Instant KYC | BidKar.in"
         description="Verify your identity with instant Aadhaar OTP verification on BidKar.in to unlock 10x bidding leverage and seller showroom tools."
+        noindex
       />
       <AuthController />
 

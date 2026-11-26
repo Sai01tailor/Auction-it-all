@@ -136,9 +136,49 @@ export default function AuctionDetailPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title={item ? `${item.title} — Bid ₹${(item.currentPrice ?? item.startingPrice ?? 0).toLocaleString('en-IN')}` : 'Auction Detail'}
-        description={item?.description ? item.description.slice(0, 160) : 'Bid on this exclusive verified item on BidKar.in'}
-        ogImage={typeof item?.images?.[0] === 'string' ? item.images[0] : item?.images?.[0]?.url}
+        title={
+          item
+            ? `${item.title} — Bid ₹${(item.currentHighestBid ?? item.startingPrice ?? 0).toLocaleString('en-IN')} | BidKar.in`
+            : 'Live Auction Item | BidKar.in'
+        }
+        description={
+          item?.description
+            ? `${item.description.slice(0, 145)} — Bid live on BidKar.in, India's verified online auction site.`
+            : 'Bid live on this verified auction item on BidKar.in, India’s online bidding marketplace with 10% escrow protection.'
+        }
+        keywords={
+          item
+            ? `${item.title}, ${item.category || 'auction'} auction India, online bidding India, BidKar.in`
+            : 'online auction India, live bidding, BidKar.in'
+        }
+        ogType="product"
+        ogImage={
+          typeof item?.photos?.[0] === 'string'
+            ? item.photos[0]
+            : item?.photos?.[0]?.url || item?.images?.[0]
+        }
+        structuredData={
+          item
+            ? {
+                '@context': 'https://schema.org',
+                '@type': 'Product',
+                name: item.title,
+                description: item.description || `Live online auction on BidKar.in`,
+                image: item.photos?.[0] || 'https://bidkar.in/hero/gavel.jpg',
+                category: item.category || 'Auction Item',
+                offers: {
+                  '@type': 'Offer',
+                  priceCurrency: 'INR',
+                  price: item.currentHighestBid || item.startingPrice || 0,
+                  availability:
+                    item.status === 'ACTIVE'
+                      ? 'https://schema.org/InStock'
+                      : 'https://schema.org/SoldOut',
+                  url: `https://bidkar.in/auction/${item._id}`,
+                },
+              }
+            : null
+        }
       />
       <Header />
 

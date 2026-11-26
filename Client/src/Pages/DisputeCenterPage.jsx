@@ -141,6 +141,7 @@ export default function DisputeCenterPage() {
       <SEO
         title="Dispute Center & Resolution Claims"
         description="File and track escrow dispute claims on BidKar.in. Fair resolution for non-delivery or items not as described."
+        noindex
       />
       <AuthController />
       <Header />

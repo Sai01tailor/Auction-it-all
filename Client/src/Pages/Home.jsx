@@ -136,16 +136,16 @@ function Hero() {
       {/* Full Width Container: Columns fill full width and headline sits between 1st & 5th cols */}
       <div className="relative z-10 w-full flex flex-col items-center">
 
-        {/* Desktop Layout (md and up): 5-column grid spanning 100% width without clipping */}
-        <div className="hidden md:grid md:grid-cols-5 gap-3 lg:gap-4 w-full items-start">
+        {/* Responsive 5-column Grid (1 col on mobile with side cols hidden, 5 cols on md+) */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-3 lg:gap-4 w-full items-start">
 
-          {/* Column 1 (Far Left): Two stacked cards */}
-          <div className="col-span-1 flex flex-col gap-2.5">
+          {/* Column 1 (Far Left, Desktop only): Two stacked cards */}
+          <div className="hidden md:flex md:col-span-1 flex-col gap-2.5">
             {/* Watch Top Card */}
             <div className="relative h-[255px] lg:h-[270px] rounded-[24px] overflow-hidden bg-[#ea580c] shadow-lg group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
               <img
                 src={HERO_IMAGES.watch}
-                alt="Luxury Watch Auction"
+                alt="Luxury Watch Online Auction in India"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="eager"
               />
@@ -155,7 +155,7 @@ function Hero() {
             <div className="relative h-[125px] lg:h-[270px] rounded-[20px] overflow-hidden bg-[#f59e0b] shadow-lg group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
               <img
                 src={HERO_IMAGES.camera}
-                alt="Vintage Camera Auction"
+                alt="Vintage Camera Live Bidding in India"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="eager"
               />
@@ -163,18 +163,18 @@ function Hero() {
             </div>
           </div>
 
-          {/* Center Area (Cols 2, 3, 4): Headline sits directly above cards */}
-          <div className="col-span-3 flex flex-col items-center">
-            {/* Headline centered between 1st and 5th columns */}
-            <div className="text-center px-2 mb-2 w-full">
-              <h1 className="text-white font-black tracking-tight leading-[1.05] text-2xl sm:text-3xl lg:text-4xl xl:text-5xl max-w-xl mx-auto">
-                India's Live <br />
-                <span style={{ color: 'var(--color-brand-accent)' }}>Auction Marketplace</span>
+          {/* Center Area (Cols 2, 3, 4 on desktop; full width on mobile): Single H1 + Hero Showcase */}
+          <div className="col-span-1 md:col-span-3 flex flex-col items-center">
+            {/* Single H1 Headline for both mobile & desktop */}
+            <div className="text-center px-2 mb-2.5 w-full">
+              <h1 className="text-white font-black tracking-tight leading-[1.06] text-2xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.6rem] max-w-2xl mx-auto">
+                Online Auction Site in India <br />
+                <span style={{ color: 'var(--color-brand-accent)' }}>Live Bidding Marketplace</span>
               </h1>
             </div>
 
-            {/* 3 Columns: Col 2, Col 3, Col 4 */}
-            <div className="w-full grid grid-cols-3 gap-3 lg:gap-4 items-stretch min-h-[380px] lg:min-h-[410px]">
+            {/* Desktop 3 Columns: Col 2, Col 3, Col 4 */}
+            <div className="hidden md:grid w-full grid-cols-3 gap-3 lg:gap-4 items-stretch min-h-[380px] lg:min-h-[410px]">
 
               {/* Column 2: Tall Sculpture card with tab notch */}
               <div className="h-full min-h-[380px] lg:min-h-[410px]">
@@ -187,7 +187,7 @@ function Hero() {
                 >
                   <img
                     src={HERO_IMAGES.fineArt}
-                    alt="Fine Art Sculpture Auction"
+                    alt="Fine Art Sculpture Online Auction India"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="eager"
                   />
@@ -217,7 +217,7 @@ function Hero() {
                 <div className="relative w-full h-[220px] lg:h-[240px] rounded-[24px] overflow-hidden bg-[#eab308] shadow-lg group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
                   <img
                     src={HERO_IMAGES.gavel}
-                    alt="Prestigious Live Auction"
+                    alt="BidKar Online Auction Site in India Live Bidding Gavel"
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     loading="eager"
                   />
@@ -259,7 +259,7 @@ function Hero() {
                 >
                   <img
                     src={HERO_IMAGES.vintageCar}
-                    alt="Vintage Sports Car Auction"
+                    alt="Vintage Sports Car Bidding Auction India"
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     loading="eager"
                   />
@@ -268,15 +268,79 @@ function Hero() {
               </div>
 
             </div>
+
+            {/* Mobile Showcase (< md): Centered directly on Column index 2 with index 1 & index 3 peeking on edges */}
+            <div className="block md:hidden w-full overflow-hidden">
+              <div className="relative w-full overflow-hidden py-1 touch-none">
+                <div
+                  className="relative flex items-start gap-3 select-none pointer-events-auto"
+                  style={{
+                    width: 'max-content',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                  }}
+                >
+                  {/* Col idx 1 (Fine Art - peeking from left) */}
+                  <div className="w-[140px] shrink-0 h-[380px]">
+                    <div
+                      className="relative w-full h-full overflow-hidden bg-[#16a34a] shadow-md rounded-b-[24px] rounded-tl-[28px] rounded-tr-[16px]"
+                      style={{ clipPath: 'url(#tab-left-notch)', WebkitClipPath: 'url(#tab-left-notch)' }}
+                    >
+                      <img src={HERO_IMAGES.fineArt} alt="Fine Art Auction India" className="w-full h-full object-cover object-top" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Col idx 2 (Dead Center - Gavel Card + Buttons) */}
+                  <div className="flex flex-col items-center justify-between w-[215px] shrink-0 h-[385px]">
+                    {/* Starburst icon */}
+                    <div className="py-0.5 text-[var(--color-brand-accent)] text-lg">✦</div>
+                    {/* Gavel Card */}
+                    <div className="relative w-full h-[255px] rounded-[26px] overflow-hidden bg-[#eab308] shadow-xl">
+                      <img src={HERO_IMAGES.gavel} alt="Online Bidding Gavel on BidKar.in" className="w-full h-full object-cover object-center" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+                    </div>
+                    {/* Buttons */}
+                    <div className="w-full flex flex-col items-center gap-1.5 pt-2">
+                      <Link to="/auctions" className="w-full flex justify-center">
+                        <button
+                          className="w-full py-2.5 px-4 rounded-full font-black text-xs sm:text-sm shadow-md cursor-pointer"
+                          style={{ background: 'var(--color-brand-accent)', color: 'var(--color-brand-primary-dark)' }}
+                        >
+                          Start Bidding ↗
+                        </button>
+                      </Link>
+                      <Link to="/sign-up">
+                        <button className="py-1 px-3.5 rounded-full font-semibold text-[11px] text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 cursor-pointer">
+                          <Tag size={11} className="inline mr-1 text-[var(--color-brand-accent)]" /> List Your Item
+                        </button>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Col idx 3 (Vintage Car - peeking from right) */}
+                  <div className="w-[140px] shrink-0 h-[380px]">
+                    <div
+                      className="relative w-full h-full overflow-hidden bg-[#0284c7] shadow-md rounded-b-[24px] rounded-tr-[28px] rounded-tl-[16px]"
+                      style={{ clipPath: 'url(#tab-right-notch)', WebkitClipPath: 'url(#tab-right-notch)' }}
+                    >
+                      <img src={HERO_IMAGES.vintageCar} alt="Vintage Car Auction India" className="w-full h-full object-cover object-center" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Column 5 (Far Right): Two stacked cards */}
-          <div className="col-span-1 flex flex-col gap-2.5">
+          {/* Column 5 (Far Right, Desktop only): Two stacked cards */}
+          <div className="hidden md:flex md:col-span-1 flex-col gap-2.5">
             {/* Jewellery Top Card */}
             <div className="relative h-[255px] lg:h-[270px] rounded-[24px] overflow-hidden bg-[#34d399] shadow-lg group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
               <img
                 src={HERO_IMAGES.jewellery}
-                alt="High Jewellery Auction"
+                alt="Gold and Diamond Jewellery Auction in India"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="eager"
               />
@@ -286,7 +350,7 @@ function Hero() {
             <div className="relative h-[125px] lg:h-[270px] rounded-[20px] overflow-hidden bg-[#065f46] shadow-lg group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
               <img
                 src={HERO_IMAGES.collectible}
-                alt="Rare Antique Collectible Auction"
+                alt="Rare Antique Collectible Bidding India"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="eager"
               />
@@ -294,78 +358,6 @@ function Hero() {
             </div>
           </div>
 
-        </div>
-
-        {/* Mobile Layout (< md): Centered directly on Column index 2 with index 1 & index 3 peeking on edges, scroll disabled */}
-        <div className="block md:hidden w-full overflow-hidden">
-          <div className="text-center px-3 mb-2.5">
-            <h1 className="text-white font-black tracking-tight leading-[1.08] text-2xl sm:text-3xl max-w-xs mx-auto">
-              India's Live <br />
-              <span style={{ color: 'var(--color-brand-accent)' }}>Auction Marketplace</span>
-            </h1>
-          </div>
-
-          {/* Centered static showcase: locked onto col idx 2 (0th indexed) via left-50% / translateX(-50%) */}
-          <div className="relative w-full overflow-hidden py-1 touch-none">
-            <div
-              className="relative flex items-start gap-3 select-none pointer-events-auto"
-              style={{
-                width: 'max-content',
-                left: '50%',
-                transform: 'translateX(-50%)',
-              }}
-            >
-              {/* Col idx 1 (Fine Art - peeking from left) */}
-              <div className="w-[140px] shrink-0 h-[380px]">
-                <div
-                  className="relative w-full h-full overflow-hidden bg-[#16a34a] shadow-md rounded-b-[24px] rounded-tl-[28px] rounded-tr-[16px]"
-                  style={{ clipPath: 'url(#tab-left-notch)', WebkitClipPath: 'url(#tab-left-notch)' }}
-                >
-                  <img src={HERO_IMAGES.fineArt} alt="Fine Art" className="w-full h-full object-cover object-top" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-                </div>
-              </div>
-
-              {/* Col idx 2 (Dead Center - Gavel Card + Buttons) */}
-              <div className="flex flex-col items-center justify-between w-[215px] shrink-0 h-[385px]">
-                {/* Starburst icon */}
-                <div className="py-0.5 text-[var(--color-brand-accent)] text-lg">✦</div>
-                {/* Gavel Card */}
-                <div className="relative w-full h-[255px] rounded-[26px] overflow-hidden bg-[#eab308] shadow-xl">
-                  <img src={HERO_IMAGES.gavel} alt="Gavel" className="w-full h-full object-cover object-center" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-                </div>
-                {/* Buttons */}
-                <div className="w-full flex flex-col items-center gap-1.5 pt-2">
-                  <Link to="/auctions" className="w-full flex justify-center">
-                    <button
-                      className="w-full py-2.5 px-4 rounded-full font-black text-xs sm:text-sm shadow-md cursor-pointer"
-                      style={{ background: 'var(--color-brand-accent)', color: 'var(--color-brand-primary-dark)' }}
-                    >
-                      Start Bidding ↗
-                    </button>
-                  </Link>
-                  <Link to="/sign-up">
-                    <button className="py-1 px-3.5 rounded-full font-semibold text-[11px] text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 cursor-pointer">
-                      <Tag size={11} className="inline mr-1 text-[var(--color-brand-accent)]" /> List Your Item
-                    </button>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Col idx 3 (Vintage Car - peeking from right) */}
-              <div className="w-[140px] shrink-0 h-[380px]">
-                <div
-                  className="relative w-full h-full overflow-hidden bg-[#0284c7] shadow-md rounded-b-[24px] rounded-tr-[28px] rounded-tl-[16px]"
-                  style={{ clipPath: 'url(#tab-right-notch)', WebkitClipPath: 'url(#tab-right-notch)' }}
-                >
-                  <img src={HERO_IMAGES.vintageCar} alt="Car" className="w-full h-full object-cover object-center" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-                </div>
-              </div>
-
-            </div>
-          </div>
         </div>
 
         {/* Quick trust assurances row */}
@@ -432,13 +424,136 @@ function SectionHeader({ eyebrow, title }) {
   );
 }
 
+/* ── SEO & India Online Bidding Guide + FAQs ── */
+function AuctionGuideSection() {
+  const formats = [
+    {
+      title: 'English Rising Auctions',
+      desc: 'Place real-time incremental bids with anti-sniping popcorn timers. Ideal for electronics, luxury watches, and collectibles across India.',
+      to: '/auctions?engine=ENGLISH',
+      cta: 'Explore English Auctions →',
+    },
+    {
+      title: 'Dutch Price-Drop Auctions',
+      desc: 'Prices drop automatically at fixed intervals until the first verified bidder clicks Buy Now to claim the deal.',
+      to: '/auctions?engine=DUTCH',
+      cta: 'Explore Dutch Auctions →',
+    },
+    {
+      title: 'Sealed Blind Bidding',
+      desc: 'Submit confidential one-time offers before the deadline. Bids are decrypted together when the auction closes.',
+      to: '/auctions?engine=BLIND',
+      cta: 'Explore Blind Auctions →',
+    },
+  ];
+
+  const faqs = [
+    {
+      q: 'How does live online bidding work on BidKar.in in India?',
+      a: 'Sign up, complete instant Aadhaar and PAN KYC verification, and add a 10% refundable wallet deposit to unlock 10x bidding power across English, Dutch, and Blind auction rooms.',
+    },
+    {
+      q: 'Is BidKar.in a safe online auction site in India?',
+      a: 'Yes. Every bidder and seller is KYC verified, winning bids are protected by a 10% escrow deposit lock, and the remaining 90% balance is paid only after in-person inspection in our guided Handoff Room.',
+    },
+    {
+      q: 'What items can I buy or sell through online auctions on BidKar.in?',
+      a: 'BidKar.in hosts verified auctions across electronics, luxury watches, vintage cars, fine art, gold jewellery, antiques, and Indian real estate.',
+    },
+  ];
+
+  return (
+    <section style={{ padding: '3.25rem 0', background: 'var(--color-surface-bg)', borderTop: '1px solid var(--color-border-subtle)' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <SectionHeader
+          eyebrow="Online Bidding Platform India"
+          title="Three Transparent Online Auction Formats"
+        />
+        <p style={{ margin: '0 0 1.5rem', fontSize: '0.94rem', color: 'var(--color-text-muted)', maxWidth: '780px', lineHeight: 1.7 }}>
+          Whether you are looking for a reliable <strong>auction site in India</strong> to win verified deals or a transparent <strong>online bidding platform</strong> to sell high-value assets, BidKar.in combines real-time WebSocket bidding, 10x deposit leverage, and escrow-backed settlement.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          {formats.map(item => (
+            <div
+              key={item.title}
+              style={{
+                background: '#ffffff',
+                border: '1px solid var(--color-border-subtle)',
+                borderRadius: '16px',
+                padding: '1.25rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.5rem',
+              }}
+            >
+              <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: 'var(--color-brand-primary)' }}>
+                {item.title}
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
+                {item.desc}
+              </p>
+              <Link
+                to={item.to}
+                style={{ marginTop: 'auto', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-brand-primary)' }}
+              >
+                {item.cta}
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        <SectionHeader
+          eyebrow="Bidder & Seller Guide"
+          title="Frequently Asked Questions About Online Bidding in India"
+        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          {faqs.map(faq => (
+            <div
+              key={faq.q}
+              style={{
+                background: '#ffffff',
+                border: '1px solid var(--color-border-subtle)',
+                borderRadius: '14px',
+                padding: '1.15rem',
+              }}
+            >
+              <h3 style={{ margin: '0 0 0.45rem', fontSize: '0.95rem', fontWeight: 800, color: 'var(--color-brand-primary)' }}>
+                {faq.q}
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
+                {faq.a}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+          Learn more in our{' '}
+          <Link to="/how-it-works" style={{ fontWeight: 700 }}>How Online Bidding Works</Link> guide,{' '}
+          <Link to="/sitemap" style={{ fontWeight: 700 }}>Auction Category Sitemap</Link>, or review Indian regulatory standards under the{' '}
+          <a href="https://www.meity.gov.in/content/information-technology-act" target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>
+            IT Act 2000 (MeitY)
+          </a>{' '}
+          and{' '}
+          <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>
+            Income Tax India Section 194-O
+          </a>.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ── Main Page ── */
 export default function Home() {
   return (
     <div style={{ minHeight: '100vh' }}>
       <SEO
-        title="BidKar.in | Live Online Auctions & Verified Marketplace"
-        description="BidKar.in is India's premier online auction platform. Bid live on verified electronics, luxury items, domain names, and art with escrow security."
+        title="BidKar.in | Online Auction Site in India & Live Bidding Platform"
+        description="BidKar.in is a trusted online auction site in India for live bidding on verified electronics, watches, cars, art & real estate with 10% escrow security."
+        keywords="auction site in India, online auction India, live bidding site India, online bidding platform, BidKar, English auction, Dutch auction, blind bidding"
+        canonicalPath="/"
       />
       <Header />
       {/* Platform stats bar (commented out as requested) */}
@@ -473,6 +588,9 @@ export default function Home() {
           />
         </div>
       </section>
+
+      {/* Online Bidding Guide & India Auction FAQs */}
+      <AuctionGuideSection />
 
       {/* Trust bar */}
       <TrustBar />
