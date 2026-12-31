@@ -42,6 +42,7 @@ export default function SellerProfilePage() {
   if (!profile) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
+        <SEO title="Seller unavailable" noindex />
         <Header />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
           <span style={{ fontSize: '3rem' }}>🔍</span>

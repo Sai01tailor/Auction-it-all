@@ -108,6 +108,7 @@ export default function AuctionDetailPage() {
   if (error) {
     return (
       <>
+        <SEO title="Auction unavailable" noindex />
         <Header />
         <div style={{
           maxWidth: '600px', margin: '5rem auto', textAlign: 'center',
@@ -138,7 +139,7 @@ export default function AuctionDetailPage() {
       <SEO
         title={
           item
-            ? `${item.title} — Bid ₹${(item.currentHighestBid ?? item.startingPrice ?? 0).toLocaleString('en-IN')} | BidKar.in`
+            ? `${item.title} — ${item.status === "SOLD" ? "Sold" : "Online Auction"} | BidKar.in`
             : 'Live Auction Item | BidKar.in'
         }
         description={

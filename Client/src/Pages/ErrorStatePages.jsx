@@ -1,3 +1,4 @@
+import SEO from '../Components/Global/SEO';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -8,6 +9,7 @@ export function NotFoundPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)', display: 'flex', flexDirection: 'column' }}>
+      <SEO title="Page not found" noindex />
       <Header />
       
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', position: 'relative', overflow: 'hidden' }}>

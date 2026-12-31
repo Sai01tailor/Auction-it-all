@@ -58,10 +58,6 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }
@@ -72,8 +68,48 @@
       "destination": "https://auction-it-all.onrender.com/api/:path*"
     },
     {
-      "source": "/(.*)",
+      "source": "/marketplace.xml",
+      "destination": "https://auction-it-all.onrender.com/api/sitemap.xml"
+    },
+    {
+      "source": "/auctions",
+      "destination": "/auctions.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/how-it-works.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/sitemap.html"
+    },
+    {
+      "source": "/legal/terms",
+      "destination": "/legal/terms.html"
+    },
+    {
+      "source": "/legal/privacy",
+      "destination": "/legal/privacy.html"
+    },
+    {
+      "source": "/legal/tax-info",
+      "destination": "/legal/tax-info.html"
+    },
+    {
+      "source": "/legal/it-act",
+      "destination": "/legal/it-act.html"
+    },
+    {
+      "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/app.html"
     }
   ]
 }

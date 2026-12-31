@@ -1,3 +1,4 @@
+import { pages } from '../seoPages';
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -90,8 +91,9 @@ export default function LegalHubPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title="Legal, Escrow & Tax Compliance Hub | BidKar.in"
-        description="Review BidKar.in terms of escrow, zero-storage Aadhaar/PAN KYC privacy policy, IT Act grievance redressal, and Section 194-O TDS & GST compliance in India."
+        title={pages[`/legal/${section}`]?.[0]}
+        description={pages[`/legal/${section}`]?.[1]}
+        noindex={!pages[`/legal/${section}`]}
         keywords="BidKar legal, Indian online auction terms, Section 194-O TDS auction, escrow terms India"
         canonicalPath={`/legal/${section}`}
       />

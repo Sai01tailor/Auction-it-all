@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Components/Global/Header';
 import SEO from '../Components/Global/SEO';
@@ -382,16 +382,6 @@ function Hero() {
 
 /* ── Ending Soon Carousel (with auctionService) ── */
 function EndingSoonSection() {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    getEndingSoon(12)
-      .then(data => setItems(data))
-      .catch(() => setItems([]))
-      .finally(() => setLoading(false));
-  }, []);
-
   return (
     <section style={{ padding: '3rem 0', background: 'var(--color-surface-bg)' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem' }}>
@@ -401,9 +391,7 @@ function EndingSoonSection() {
               <Clock size={20} style={{ color: 'var(--color-brand-primary-light)' }} /> Ending Soon
             </span>
           }
-          items={loading ? undefined : items}
-          endpoint={loading ? '/items' : undefined}
-          params={{ status: 'ACTIVE', limit: 12 }}
+          service={() => getEndingSoon(12)}
         />
       </div>
     </section>

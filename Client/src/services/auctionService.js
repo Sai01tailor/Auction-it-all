@@ -81,9 +81,9 @@ export function injectMockData(item) {
  * Cached server-side in Redis for 60 seconds.
  * @returns {Promise<Item[]>}
  */
-async function fetchAllActive() {
+async function fetchAllActive(params = {}) {
   const { data } = await api.get('/items', {
-    params: { status: 'ACTIVE' },
+    params: { status: 'ACTIVE', ...params },
   });
   const items = Array.isArray(data) ? data : (data.items ?? []);
   return items.map(injectMockData);
@@ -96,7 +96,7 @@ async function fetchAllActive() {
  * NOTE: Replace with GET /api/auctions/ending-soon once built on server.
  */
 export async function getEndingSoon(limit = 12) {
-  const items = await fetchAllActive();
+  const items = await fetchAllActive({ sort: 'endTime_asc', limit });
   return items
     .filter(item => new Date(item.endTime) > new Date())
     .sort((a, b) => new Date(a.endTime) - new Date(b.endTime))
