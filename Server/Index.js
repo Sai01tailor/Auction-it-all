@@ -1,10 +1,14 @@
 require("dotenv").config();
-const http = require("http"); 
+const http = require("http");
+const fs = require("fs");
 const connectDB = require("./connection");
 const app = require("./app");
 const { initSockets } = require("./sockets/socket"); 
 const startCronJobs = require("./jobs/scheduler");
 const PORT = process.env.PORT || 3000;
+
+// Create uploads directory if it doesn't exist
+if (!fs.existsSync("./uploads")) fs.mkdirSync("./uploads");
 
 // Connect to MongoDB and start cron jobs
 connectDB();
