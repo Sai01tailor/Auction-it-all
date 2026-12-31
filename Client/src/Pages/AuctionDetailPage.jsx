@@ -105,7 +105,7 @@ export default function AuctionDetailPage() {
 
   if (loading) return <><Header /><DetailSkeleton /></>;
 
-  if (error) {
+  if (error || !item) {
     return (
       <>
         <SEO title="Auction unavailable" noindex />
@@ -128,6 +128,13 @@ export default function AuctionDetailPage() {
     );
   }
 
+  const now = Date.now();
+  const closed = item.status !== "ACTIVE" || Date.parse(item.endTime) <= now;
+  const upcoming = !closed && Date.parse(item.startTime) > now;
+  const label = item.status === "SOLD" ? "Sold" : closed ? "Closed auction" : upcoming ? "Upcoming auction" : "Online auction";
+  const market = item.location?.trim() || "India";
+  const summary = [item.category, item.description?.trim()].filter(Boolean).join(" - ");
+
   const seller = item?.sellerId ? {
     ...(typeof item.sellerId === 'object' ? item.sellerId : {}),
     kycStatus: sellerProfile?.kycStatus ?? item.sellerId?.kycStatus,
@@ -137,16 +144,9 @@ export default function AuctionDetailPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-bg)' }}>
       <SEO
-        title={
-          item
-            ? `${item.title} — ${item.status === "SOLD" ? "Sold" : "Online Auction"} | BidKar.in`
-            : 'Live Auction Item | BidKar.in'
-        }
-        description={
-          item?.description
-            ? `${item.description.slice(0, 145)} — Bid live on BidKar.in, India's verified online auction site.`
-            : 'Bid live on this verified auction item on BidKar.in, India’s online bidding marketplace with 10% escrow protection.'
-        }
+        title={`${item.title} | ${label} in ${market} | BidKar.in`}
+        description={`${label} in ${market}. ${summary}`.slice(0, 160)}
+        noindex={item.status === "CANCELLED" || item.status === "DRAFT"}
         keywords={
           item
             ? `${item.title}, ${item.category || 'auction'} auction India, online bidding India, BidKar.in`
@@ -172,9 +172,9 @@ export default function AuctionDetailPage() {
                   priceCurrency: 'INR',
                   price: item.currentHighestBid || item.startingPrice || 0,
                   availability:
-                    item.status === 'ACTIVE'
-                      ? 'https://schema.org/InStock'
-                      : 'https://schema.org/SoldOut',
+                    closed || upcoming
+                      ? "https://schema.org/OutOfStock"
+                      : "https://schema.org/InStock",
                   url: `https://bidkar.in/auction/${item._id}`,
                 },
               }
@@ -226,6 +226,7 @@ export default function AuctionDetailPage() {
             }}>
               {item?.title}
             </h1>
+            {item.location && <p className="mt-2 text-sm text-slate-600">{item.location}</p>}
           </div>
         </div>
 

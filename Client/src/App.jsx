@@ -43,6 +43,7 @@ const LegalHubPage = lazy(() => import('./Pages/LegalHubPage'));
 const SitemapPage = lazy(() => import('./Pages/SitemapPage'));
 const InvoicePage = lazy(() => import('./Pages/InvoicePage'));
 const ContactUS = lazy(() => import('./Pages/ContactUS'));
+const AuctionGuidePage = lazy(() => import('./Pages/AuctionGuidePage'));
 const HowItWorksPage = lazy(() => import('./Pages/HowItWorksPage'));
 const NotFoundPage = lazy(() => import('./Pages/ErrorStatePages').then(m => ({ default: m.NotFoundPage })));
 const WithdrawnPage = lazy(() => import('./Pages/ErrorStatePages').then(m => ({ default: m.WithdrawnPage })));
@@ -94,6 +95,7 @@ const App = () => {
           <Route path="/legal" element={<LegalHubPage />} />
           <Route path="/contact/:type" element={<ContactUS />} />
           <Route path="/contact" element={<ContactUS />} />
+          <Route path="/auction-guide" element={<AuctionGuidePage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/sitemap" element={<SitemapPage />} />
           <Route path="/invoice/:itemId" element={<InvoicePage />} />

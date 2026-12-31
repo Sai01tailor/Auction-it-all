@@ -1,4 +1,7 @@
+import { guidePath, guideTitle, guideSummary } from './auctionGuide.js';
+
 export const pages = {
+  [guidePath]: [guideTitle, guideSummary],
   '/auctions': ['Live Online Auctions in India', 'Browse electronics, vehicles, jewellery and collectibles. Compare starting bids, check closing times and filter by English, Dutch or blind auctions.'],
   '/how-it-works': ['How to Bid in an Online Auction', 'Learn how to verify your account, fund your deposit and collect a winning item. English bids rise, Dutch prices fall and blind bids stay sealed.'],
   '/contact': ['Contact BidKar Support', 'Get help with account verification, auction listings, payments or item handoffs. Include the auction ID when asking about a specific listing.'],

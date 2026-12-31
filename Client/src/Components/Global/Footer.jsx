@@ -94,7 +94,7 @@ const Footer = () => {
   ]
   const helpTrust = [
     { label: 'How it Works?', to: '/how-it-works' },
-    { label: 'Safety Handoff Guide', to: '/how-it-works' },
+    { label: 'Auction Buyer & Seller FAQ', to: '/auction-guide' },
     { label: 'Dispute Center', to: '/disputes' },
     { label: 'HTML Sitemap', to: '/sitemap' },
   ]

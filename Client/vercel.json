@@ -76,6 +76,10 @@
       "destination": "/auctions.html"
     },
     {
+      "source": "/auction-guide",
+      "destination": "/auction-guide.html"
+    },
+    {
       "source": "/how-it-works",
       "destination": "/how-it-works.html"
     },

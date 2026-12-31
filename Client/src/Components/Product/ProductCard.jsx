@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 /* -----------------------------------------
    HELPERS
@@ -196,7 +196,7 @@ export default function ProductCard({ item = {} }) {
       </div>
 
       {/* -- Body -- */}
-      <div className="p-3.5 flex flex-col flex-1 gap-2" onClick={go}>
+      <div className="p-3.5 flex flex-col flex-1 gap-2">
 
         {/* Timer row � SVG clock icon, no emoji; phase label right-aligned */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
@@ -242,7 +242,9 @@ export default function ProductCard({ item = {} }) {
 
         {/* Title � unchanged */}
         <h3 className="text-[0.9rem] font-bold text-[var(--color-text-rich)] m-0 leading-snug line-clamp-2">
-          {item.title}
+          <Link to={`/auction/${item._id}`} onClick={event => event.stopPropagation()} className="hover:underline">
+            {item.title}
+          </Link>
         </h3>
 
         {/* Description � unchanged */}

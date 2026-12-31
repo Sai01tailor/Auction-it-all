@@ -1,3 +1,4 @@
+import { answers, guidePath, guideSchema } from './src/auctionGuide.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { pages } from './src/seoPages.js';
 
@@ -16,6 +17,12 @@ if (!shell.includes('<div id="root"></div>') || !shell.includes('type="module"')
 function render(path, name, summary) {
   const title = escape(name + ' | BidKar.in');
   const desc = escape(summary);
+  const content = path === guidePath ? answers.map(({ id, question, answer, link, label }) =>
+    `<section id="${id}"><h2>${escape(question)}</h2><p>${escape(answer)}</p>
+       <a href="${escape(link)}">${escape(label)}</a></section>`).join("") : "";
+  const schema = path === guidePath
+    ? `<script type="application/ld+json" data-seo-route-ld="true">${JSON.stringify(guideSchema).replaceAll("<", "\\u003c")}</script>`
+    : "";
   const tags = path ? `
     <link rel="canonical" href="${origin}${path}">
     <meta name="description" content="${desc}">
@@ -25,10 +32,11 @@ function render(path, name, summary) {
     <meta property="og:description" content="${desc}">
     <meta property="og:image" content="${origin}/hero/gavel.jpg">
     <meta name="twitter:card" content="summary_large_image">` : '';
-  return shell.replace(/<title>.*?<\/title>/, `<title>${title}</title>${tags}`)
+  return shell.replace(/<title>.*?<\/title>/, `<title>${title}</title>${tags}${schema}`)
     .replace('<div id="root"></div>', `<div id="root">
       <main style="max-width:48rem;margin:4rem auto;padding:1rem;font:18px/1.6 system-ui;color:#002366">
         <a href="/">BidKar.in</a><h1>${escape(name)}</h1><p>${desc}</p>
+        ${content}
         <nav><ul>${links}</ul></nav>
       </main></div>`);
 }
